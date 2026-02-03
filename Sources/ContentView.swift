@@ -10,6 +10,8 @@ struct ContentView: View {
     @State private var status: Status = .idle
     
     @State private var isSheetOpen: Bool = false
+
+    @EnvironmentObject var appwrite: AppwriteSDK
     
     var body: some View {
         ZStack {
@@ -43,6 +45,19 @@ struct ContentView: View {
             /// Bottom sheet view to show logs with a collapsible behavior.
             VStack {
                 CollapsibleBottomSheet(title: "Logs", logs: logs)
+            }
+        }
+        .onAppear {
+            let shouldAutoPing = ProcessInfo.processInfo.environment["APPWRITE_AUTO_PING"] == "1"
+            guard shouldAutoPing, status == .idle, logs.isEmpty else { return }
+            status = .loading
+            Task {
+                let result = await appwrite.ping()
+                let statusCode = Int(result.status) ?? 0
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+                    logs.append(result)
+                    status = statusCode >= 200 && statusCode < 400 ? .success : .error
+                }
             }
         }
     }

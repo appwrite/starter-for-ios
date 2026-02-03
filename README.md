@@ -1,34 +1,29 @@
-# iOS Starter Kit with Appwrite
+# VibeWorkPlace Apple Client (macOS + iOS)
 
-Kickstart your iOS development with this ready-to-use starter project integrated with [Appwrite](https://appwrite.io). 
-
-This guide will help you quickly set up, customize, and build your iOS app.
+SwiftUI 기반의 VibeWorkPlace Apple 클라이언트입니다. Appwrite SDK가 연결되어 있으며
+macOS와 iOS를 동시에 대상으로 빌드합니다.
 
 ---
 
 ## 🚀 Getting Started
 
-### Clone the Project
-Clone this repository to your local machine using Git or directly from `Xcode`:
-
-```bash
-git clone https://github.com/appwrite/starter-for-ios
-```
-
-Alternatively, open the repository URL in `Xcode` to clone it directly.
+1. `services/vibeworkplace-ios/VibeWorkPlace.xcodeproj`를 Xcode로 엽니다.
+2. Scheme에서 **iOS(VibeWorkPlace)** 또는 **macOS(VibeWorkPlaceMac)** 타겟을 선택합니다.
+3. 실행 대상(시뮬레이터/로컬 Mac)을 선택하고 Run 합니다.
 
 ---
 
 ## 🛠️ Development Guide
 
 1. **Configure Appwrite**  
-Navigate to `Sources/Config.plist` and update the values to match your Appwrite project credentials.  
+`Sources/Config.plist`에 Appwrite 프로젝트 정보가 설정되어 있습니다.  
+필요 시 프로젝트 ID/Endpoint를 교체하세요.
 
 2. **Customize as Needed**  
 Modify the starter kit to suit your app's requirements. Adjust UI, features, or backend integrations as per your needs.  
 
 3. **Run the App**  
-Select a target device (simulator or connected physical iOS device) in `Xcode`, and click **Run** to start the app.  
+Xcode에서 iOS 또는 macOS 타겟을 선택해 실행합니다.
 
 ---
 
@@ -46,6 +41,5 @@ To create a production build of your app:
 
 ## 💡 Additional Notes
 
-- This starter project is designed to streamline your iOS development with Appwrite. 
-- Refer to the [Appwrite Documentation](https://appwrite.io/docs) for detailed integration guidance.
-
+- OAuth 콜백 스킴은 `appwrite-callback-69280a99003699bb5af1`로 등록되어 있습니다.
+- Appwrite SDK 사용법은 [Appwrite Documentation](https://appwrite.io/docs)를 참고하세요.

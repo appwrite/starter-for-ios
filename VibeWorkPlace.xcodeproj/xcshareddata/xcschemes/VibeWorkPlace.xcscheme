@@ -16,9 +16,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "92EFE9052CF9A50000D1DE48"
-               BuildableName = "AppwriteStarterKit.app"
-               BlueprintName = "AppwriteStarterKit"
-               ReferencedContainer = "container:AppwriteStarterKit.xcodeproj">
+               BuildableName = "VibeWorkPlace.app"
+               BlueprintName = "VibeWorkPlace"
+               ReferencedContainer = "container:VibeWorkPlace.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -36,9 +36,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "92EFE9152CF9A50100D1DE48"
-               BuildableName = "AppwriteStarterKitTests.xctest"
-               BlueprintName = "AppwriteStarterKitTests"
-               ReferencedContainer = "container:AppwriteStarterKit.xcodeproj">
+               BuildableName = "VibeWorkPlaceTests.xctest"
+               BlueprintName = "VibeWorkPlaceTests"
+               ReferencedContainer = "container:VibeWorkPlace.xcodeproj">
             </BuildableReference>
          </TestableReference>
          <TestableReference
@@ -47,9 +47,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "92EFE91F2CF9A50100D1DE48"
-               BuildableName = "AppwriteStarterKitUITests.xctest"
-               BlueprintName = "AppwriteStarterKitUITests"
-               ReferencedContainer = "container:AppwriteStarterKit.xcodeproj">
+               BuildableName = "VibeWorkPlaceUITests.xctest"
+               BlueprintName = "VibeWorkPlaceUITests"
+               ReferencedContainer = "container:VibeWorkPlace.xcodeproj">
             </BuildableReference>
          </TestableReference>
       </Testables>
@@ -69,9 +69,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "92EFE9052CF9A50000D1DE48"
-            BuildableName = "AppwriteStarterKit.app"
-            BlueprintName = "AppwriteStarterKit"
-            ReferencedContainer = "container:AppwriteStarterKit.xcodeproj">
+            BuildableName = "VibeWorkPlace.app"
+            BlueprintName = "VibeWorkPlace"
+            ReferencedContainer = "container:VibeWorkPlace.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </LaunchAction>
@@ -86,9 +86,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "92EFE9052CF9A50000D1DE48"
-            BuildableName = "AppwriteStarterKit.app"
-            BlueprintName = "AppwriteStarterKit"
-            ReferencedContainer = "container:AppwriteStarterKit.xcodeproj">
+            BuildableName = "VibeWorkPlace.app"
+            BlueprintName = "VibeWorkPlace"
+            ReferencedContainer = "container:VibeWorkPlace.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>

@@ -84,6 +84,14 @@ struct LogsBottomSheet: View {
         ("Path", 125),
         ("Response", 225)
     ]
+
+    private var maxSheetHeight: CGFloat {
+        #if os(macOS)
+        return (OSScreen.main?.frame.height ?? 800) * 0.485
+        #else
+        return (OSScreen.main.bounds.height) * 0.485
+        #endif
+    }
     
     var body: some View {
         ScrollView {
@@ -135,7 +143,7 @@ struct LogsBottomSheet: View {
                 }
             }.animation(.default, value: logs.count)
         }
-        .frame(maxHeight: (OSScreen.main.bounds.height) * 0.485)
+        .frame(maxHeight: maxSheetHeight)
     }
 }
 

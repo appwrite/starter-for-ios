@@ -3,10 +3,10 @@
 <plist version="1.0">
 <dict>
 	<key>APPWRITE_PROJECT_ID</key>
-	<string>my-project-id</string>
+	<string>69280a99003699bb5af1</string>
 	<key>APPWRITE_PROJECT_NAME</key>
-	<string>My project name</string>
+	<string>VibeWorkPlace</string>
 	<key>APPWRITE_PUBLIC_ENDPOINT</key>
-	<string>https://cloud.appwrite.io/v1</string>
+	<string>https://fra.cloud.appwrite.io/v1</string>
 </dict>
 </plist>

@@ -1,39 +1,47 @@
 import Appwrite
 import Foundation
 
+struct AppwriteConfig {
+    let projectId: String
+    let projectName: String
+    let endpoint: String
+
+    static func load() -> AppwriteConfig {
+        guard let configPath = Bundle.main.path(forResource: "Config", ofType: "plist"),
+              let config = NSDictionary(contentsOfFile: configPath) as? [String: Any],
+              let projectId = config["APPWRITE_PROJECT_ID"] as? String,
+              let projectName = config["APPWRITE_PROJECT_NAME"] as? String,
+              let endpoint = config["APPWRITE_PUBLIC_ENDPOINT"] as? String else {
+            fatalError("Missing or invalid Config.plist or required keys")
+        }
+        return AppwriteConfig(projectId: projectId, projectName: projectName, endpoint: endpoint)
+    }
+}
+
+let appwriteConfig = AppwriteConfig.load()
+let appwriteClient: Client = {
+    Client()
+        .setProject(appwriteConfig.projectId)
+        .setEndpoint(appwriteConfig.endpoint)
+}()
+let appwriteAccount = Account(appwriteClient)
+let appwriteDatabases = Databases(appwriteClient)
+
 /// A class that provides convenient access to Appwrite API methods for interacting with the project, account, and databases.
 class AppwriteSDK: ObservableObject {
     
-    private let client: Client
-    private let account: Account
-    private let databases: Databases
+    private let client: Client = appwriteClient
+    private let account: Account = appwriteAccount
+    private let databases: Databases = appwriteDatabases
     
-    /// Change these in Config.plist
-    private let APPWRITE_PROJECT_ID: String
-    private let APPWRITE_PROJECT_NAME: String
-    private let APPWRITE_PUBLIC_ENDPOINT: String
-    
-    init() {
-        let config = AppwriteSDK.loadConfig()
-        
-        self.APPWRITE_PROJECT_ID = config.projectId
-        self.APPWRITE_PROJECT_NAME = config.projectName
-        self.APPWRITE_PUBLIC_ENDPOINT = config.endpoint
-        
-        client = Client()
-            .setProject(APPWRITE_PROJECT_ID)
-            .setEndpoint(APPWRITE_PUBLIC_ENDPOINT)
-        
-        account = Account(client)
-        databases = Databases(client)
-    }
+    private let config: AppwriteConfig = appwriteConfig
     
     /// Returns project-related information such as endpoint, project ID, name, and version.
     func getProjectInfo() -> (endpoint: String, projectId: String, projectName: String, version: String) {
         return (
             client.endPoint,
-            APPWRITE_PROJECT_ID,
-            APPWRITE_PROJECT_NAME,
+            config.projectId,
+            config.projectName,
             client.headers["x-appwrite-response-format"] ?? "1.6.0"
         )
     }
@@ -42,7 +50,14 @@ class AppwriteSDK: ObservableObject {
     /// - Returns: A `Log` object representing the ping request's result.
     func ping() async -> Log {
         do {
-            return try await executeRequest()
+            let response = try await client.ping()
+            return Log(
+                date: getCurrentDate(),
+                status: "200",
+                method: "GET",
+                path: "/ping",
+                response: response
+            )
         } catch {
             return Log(
                 date: getCurrentDate(),
@@ -53,44 +68,27 @@ class AppwriteSDK: ObservableObject {
             )
         }
     }
-    
-    // TODO: Remove this once the SDK supports ping.
-    /// Executes a manual request to the /ping endpoint of the Appwrite API and returns the result as a `Log`.
-    /// - Throws: An error if the request fails.
-    /// - Returns: A `Log` object with the response data.
-    private func executeRequest() async throws -> Log {
-        let url = URL(string: client.endPoint + "/ping")!
-        var request = URLRequest(url: url)
-        request.httpMethod = "GET"
-        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-        
-        // Add custom headers from client
-        client.headers.forEach { key, value in
-            request.setValue(value, forHTTPHeaderField: key)
+
+    /// Starts an OAuth session with GitHub and returns the result as a `Log`.
+    func loginWithGithub() async -> Log {
+        do {
+            _ = try await account.createOAuth2Session(provider: .github)
+            return Log(
+                date: getCurrentDate(),
+                status: "200",
+                method: "OAUTH",
+                path: "/account/sessions/oauth2/github",
+                response: "OAuth success"
+            )
+        } catch {
+            return Log(
+                date: getCurrentDate(),
+                status: "Error",
+                method: "OAUTH",
+                path: "/account/sessions/oauth2/github",
+                response: "OAuth failed: \(error.localizedDescription)"
+            )
         }
-        
-        let (data, response) = try await URLSession.shared.data(for: request)
-        
-        guard let httpResponse = response as? HTTPURLResponse else {
-            throw NSError(domain: "InvalidResponse", code: 0, userInfo: nil)
-        }
-        
-        let status = String(httpResponse.statusCode)
-        let responseString: String
-        
-        if httpResponse.statusCode == 200, let stringResponse = String(data: data, encoding: .utf8) {
-            responseString = stringResponse
-        } else {
-            responseString = "Request failed with status code \(status)"
-        }
-        
-        return Log(
-            date: getCurrentDate(),
-            status: status,
-            method: "GET",
-            path: "/ping",
-            response: responseString
-        )
     }
     
     /// Returns the current date formatted as "MMMM dd, HH:mm".
@@ -101,17 +99,4 @@ class AppwriteSDK: ObservableObject {
         return formatter.string(from: Date())
     }
     
-    /// Loads configuration values from the Config.plist file.
-    /// - Returns: A tuple containing the project ID, project name, and endpoint URL as strings.
-    private static func loadConfig() -> (projectId: String, projectName: String, endpoint: String) {
-        guard let configPath = Bundle.main.path(forResource: "Config", ofType: "plist"),
-              let config = NSDictionary(contentsOfFile: configPath) as? [String: Any],
-              let projectId = config["APPWRITE_PROJECT_ID"] as? String,
-              let projectName = config["APPWRITE_PROJECT_NAME"] as? String,
-              let endpoint = config["APPWRITE_PUBLIC_ENDPOINT"] as? String else {
-            fatalError("Missing or invalid Config.plist or required keys")
-        }
-        
-        return (projectId, projectName, endpoint)
-    }
 }

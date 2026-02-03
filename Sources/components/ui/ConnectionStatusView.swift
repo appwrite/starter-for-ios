@@ -48,8 +48,28 @@ struct ConnectionStatusView: View {
                 .padding(.top, 24)
                 .contentShape(Rectangle())
                 .onTapGesture {
+                    #if os(iOS)
                     UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                    #endif
                     sendPing()
+                }
+                .opacity(status == .loading ? 0 : 1)
+
+            Text("Sign in with GitHub")
+                .font(.callout)
+                .fontWeight(.medium)
+                .padding(12)
+                .foregroundColor(Color(hex: "#2D2D31"))
+                .background(Color.white)
+                .overlay(
+                    RoundedRectangle(cornerRadius: 12)
+                        .stroke(Color(hex: "#EDEDF0"), lineWidth: 1)
+                )
+                .cornerRadius(12)
+                .padding(.top, 10)
+                .contentShape(Rectangle())
+                .onTapGesture {
+                    startGithubLogin()
                 }
                 .opacity(status == .loading ? 0 : 1)
         }
@@ -68,6 +88,17 @@ struct ConnectionStatusView: View {
             DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
                 logs.append(result)
                 status = statusCode >= 200 && statusCode < 400 ? .success : .error
+            }
+        }
+    }
+
+    func startGithubLogin() {
+        status = .loading
+        Task {
+            let result = await appwrite.loginWithGithub()
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+                logs.append(result)
+                status = result.status == "200" ? .success : .error
             }
         }
     }
