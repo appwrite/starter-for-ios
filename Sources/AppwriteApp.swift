@@ -10,7 +10,9 @@ struct AppwriteApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView()
-                .registerOAuthHandler()
+                .registerSafeOAuthHandler { url in
+                    Task { await appwrite.handleIncomingUrl(url: url) }
+                }
                 .preferredColorScheme(.light)  /// Set light mode for the app
                 .environmentObject(appwrite)   /// Provide the Appwrite SDK to the environment
         }

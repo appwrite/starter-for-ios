@@ -50,7 +50,7 @@ struct ConnectionLine: View {
             .animation(.easeInOut(duration: show ? 1.0 : 0).delay(showTick ? 0.2 : 0), value: expandLines)
         }
         .frame(height: 40)
-        .onChange(of: show) { newValue in
+        .onChange(of: show) { oldValue, newValue in
             if newValue {
                 showTick = true
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {

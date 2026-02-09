@@ -8,5 +8,17 @@
 	<string>VibeWorkPlace</string>
 	<key>APPWRITE_PUBLIC_ENDPOINT</key>
 	<string>https://fra.cloud.appwrite.io/v1</string>
+	<key>APPWRITE_DATABASE_ID</key>
+	<string>693874ff002b4eca3659</string>
+	<key>APPWRITE_COLLECTION_PROJECTS_ID</key>
+	<string>projects</string>
+	<key>APPWRITE_COLLECTION_FILES_ID</key>
+	<string>files</string>
+	<key>APPWRITE_COLLECTION_USAGE_EVENTS_ID</key>
+	<string>usage_events</string>
+	<key>APPWRITE_COLLECTION_BILLING_STATUS_ID</key>
+	<string>billing_status</string>
+	<key>APPWRITE_FUNCTION_ID_PAYAPP</key>
+	<string>payapp-proxy</string>
 </dict>
 </plist>

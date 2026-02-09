@@ -10,27 +10,7 @@
 		07ECAA0301D37A5F197B3ABD /* Appwrite in Frameworks */ = {isa = PBXBuildFile; productRef = 92ADF0502D09736D00BCCA85 /* Appwrite */; };
 /* End PBXBuildFile section */
 
-/* Begin PBXContainerItemProxy section */
-		06F7D8042F32191100DBE270 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 92EFE8FE2CF9A50000D1DE48 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 06F7D7F62F32191000DBE270;
-			remoteInfo = VibeWorkPlaceiOS;
-		};
-		06F7D80E2F32191100DBE270 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 92EFE8FE2CF9A50000D1DE48 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 06F7D7F62F32191000DBE270;
-			remoteInfo = VibeWorkPlaceiOS;
-		};
-/* End PBXContainerItemProxy section */
-
 /* Begin PBXFileReference section */
-		06F7D7F72F32191000DBE270 /* VibeWorkPlaceiOS.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = VibeWorkPlaceiOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		06F7D8032F32191100DBE270 /* VibeWorkPlaceiOSTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = VibeWorkPlaceiOSTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		06F7D80D2F32191100DBE270 /* VibeWorkPlaceiOSUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = VibeWorkPlaceiOSUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		92B5189D2D13E913001DB0CF /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 		B5D3CCAA3DB0C4FA7C257912 /* VibeWorkPlace.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = VibeWorkPlace.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -59,27 +39,6 @@
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
-		06F7D7F42F32191000DBE270 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		06F7D8002F32191100DBE270 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		06F7D80A2F32191100DBE270 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		A8EB49A7A3975C432DE92E62 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -107,9 +66,6 @@
 			isa = PBXGroup;
 			children = (
 				B5D3CCAA3DB0C4FA7C257912 /* VibeWorkPlace.app */,
-				06F7D7F72F32191000DBE270 /* VibeWorkPlaceiOS.app */,
-				06F7D8032F32191100DBE270 /* VibeWorkPlaceiOSTests.xctest */,
-				06F7D80D2F32191100DBE270 /* VibeWorkPlaceiOSUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -117,74 +73,6 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		06F7D7F62F32191000DBE270 /* VibeWorkPlaceiOS */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = 06F7D81B2F32191100DBE270 /* Build configuration list for PBXNativeTarget "VibeWorkPlaceiOS" */;
-			buildPhases = (
-				06F7D7F32F32191000DBE270 /* Sources */,
-				06F7D7F42F32191000DBE270 /* Frameworks */,
-				06F7D7F52F32191000DBE270 /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-			);
-			fileSystemSynchronizedGroups = (
-				06F7D7F82F32191000DBE270 /* VibeWorkPlaceiOS */,
-			);
-			name = VibeWorkPlaceiOS;
-			packageProductDependencies = (
-			);
-			productName = VibeWorkPlaceiOS;
-			productReference = 06F7D7F72F32191000DBE270 /* VibeWorkPlaceiOS.app */;
-			productType = "com.apple.product-type.application";
-		};
-		06F7D8022F32191100DBE270 /* VibeWorkPlaceiOSTests */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = 06F7D81C2F32191100DBE270 /* Build configuration list for PBXNativeTarget "VibeWorkPlaceiOSTests" */;
-			buildPhases = (
-				06F7D7FF2F32191100DBE270 /* Sources */,
-				06F7D8002F32191100DBE270 /* Frameworks */,
-				06F7D8012F32191100DBE270 /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-				06F7D8052F32191100DBE270 /* PBXTargetDependency */,
-			);
-			fileSystemSynchronizedGroups = (
-				06F7D8062F32191100DBE270 /* VibeWorkPlaceiOSTests */,
-			);
-			name = VibeWorkPlaceiOSTests;
-			packageProductDependencies = (
-			);
-			productName = VibeWorkPlaceiOSTests;
-			productReference = 06F7D8032F32191100DBE270 /* VibeWorkPlaceiOSTests.xctest */;
-			productType = "com.apple.product-type.bundle.unit-test";
-		};
-		06F7D80C2F32191100DBE270 /* VibeWorkPlaceiOSUITests */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = 06F7D81D2F32191100DBE270 /* Build configuration list for PBXNativeTarget "VibeWorkPlaceiOSUITests" */;
-			buildPhases = (
-				06F7D8092F32191100DBE270 /* Sources */,
-				06F7D80A2F32191100DBE270 /* Frameworks */,
-				06F7D80B2F32191100DBE270 /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-				06F7D80F2F32191100DBE270 /* PBXTargetDependency */,
-			);
-			fileSystemSynchronizedGroups = (
-				06F7D8102F32191100DBE270 /* VibeWorkPlaceiOSUITests */,
-			);
-			name = VibeWorkPlaceiOSUITests;
-			packageProductDependencies = (
-			);
-			productName = VibeWorkPlaceiOSUITests;
-			productReference = 06F7D80D2F32191100DBE270 /* VibeWorkPlaceiOSUITests.xctest */;
-			productType = "com.apple.product-type.bundle.ui-testing";
-		};
 		360241886EB00EFACDFC5567 /* VibeWorkPlaceMac */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 4601F86FA91FB6B316F5C2D8 /* Build configuration list for PBXNativeTarget "VibeWorkPlaceMac" */;
@@ -218,17 +106,6 @@
 				LastSwiftUpdateCheck = 2620;
 				LastUpgradeCheck = 2620;
 				TargetAttributes = {
-					06F7D7F62F32191000DBE270 = {
-						CreatedOnToolsVersion = 26.2;
-					};
-					06F7D8022F32191100DBE270 = {
-						CreatedOnToolsVersion = 26.2;
-						TestTargetID = 06F7D7F62F32191000DBE270;
-					};
-					06F7D80C2F32191100DBE270 = {
-						CreatedOnToolsVersion = 26.2;
-						TestTargetID = 06F7D7F62F32191000DBE270;
-					};
 					360241886EB00EFACDFC5567 = {
 						CreatedOnToolsVersion = 16.1;
 					};
@@ -252,35 +129,11 @@
 			projectRoot = "";
 			targets = (
 				360241886EB00EFACDFC5567 /* VibeWorkPlaceMac */,
-				06F7D7F62F32191000DBE270 /* VibeWorkPlaceiOS */,
-				06F7D8022F32191100DBE270 /* VibeWorkPlaceiOSTests */,
-				06F7D80C2F32191100DBE270 /* VibeWorkPlaceiOSUITests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		06F7D7F52F32191000DBE270 /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		06F7D8012F32191100DBE270 /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		06F7D80B2F32191100DBE270 /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		CD0639EB03486AF655C7085A /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -291,27 +144,6 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
-		06F7D7F32F32191000DBE270 /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		06F7D7FF2F32191100DBE270 /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		06F7D8092F32191100DBE270 /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		71C394953FB891CBB1F0DF1A /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -321,172 +153,7 @@
 		};
 /* End PBXSourcesBuildPhase section */
 
-/* Begin PBXTargetDependency section */
-		06F7D8052F32191100DBE270 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = 06F7D7F62F32191000DBE270 /* VibeWorkPlaceiOS */;
-			targetProxy = 06F7D8042F32191100DBE270 /* PBXContainerItemProxy */;
-		};
-		06F7D80F2F32191100DBE270 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = 06F7D7F62F32191000DBE270 /* VibeWorkPlaceiOS */;
-			targetProxy = 06F7D80E2F32191100DBE270 /* PBXContainerItemProxy */;
-		};
-/* End PBXTargetDependency section */
-
 /* Begin XCBuildConfiguration section */
-		06F7D8152F32191100DBE270 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 826BWR3X97;
-				ENABLE_PREVIEWS = YES;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
-				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = theprometheus.VibeWorkPlaceiOS;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				STRING_CATALOG_GENERATE_SYMBOLS = YES;
-				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-			};
-			name = Debug;
-		};
-		06F7D8162F32191100DBE270 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 826BWR3X97;
-				ENABLE_PREVIEWS = YES;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
-				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = theprometheus.VibeWorkPlaceiOS;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				STRING_CATALOG_GENERATE_SYMBOLS = YES;
-				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-			};
-			name = Release;
-		};
-		06F7D8172F32191100DBE270 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				BUNDLE_LOADER = "$(TEST_HOST)";
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 826BWR3X97;
-				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = theprometheus.VibeWorkPlaceiOSTests;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				STRING_CATALOG_GENERATE_SYMBOLS = NO;
-				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_EMIT_LOC_STRINGS = NO;
-				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/VibeWorkPlaceiOS.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/VibeWorkPlaceiOS";
-			};
-			name = Debug;
-		};
-		06F7D8182F32191100DBE270 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				BUNDLE_LOADER = "$(TEST_HOST)";
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 826BWR3X97;
-				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = theprometheus.VibeWorkPlaceiOSTests;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				STRING_CATALOG_GENERATE_SYMBOLS = NO;
-				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_EMIT_LOC_STRINGS = NO;
-				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/VibeWorkPlaceiOS.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/VibeWorkPlaceiOS";
-			};
-			name = Release;
-		};
-		06F7D8192F32191100DBE270 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 826BWR3X97;
-				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = theprometheus.VibeWorkPlaceiOSUITests;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				STRING_CATALOG_GENERATE_SYMBOLS = NO;
-				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_EMIT_LOC_STRINGS = NO;
-				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_TARGET_NAME = VibeWorkPlaceiOS;
-			};
-			name = Debug;
-		};
-		06F7D81A2F32191100DBE270 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 826BWR3X97;
-				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = theprometheus.VibeWorkPlaceiOSUITests;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				STRING_CATALOG_GENERATE_SYMBOLS = NO;
-				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_EMIT_LOC_STRINGS = NO;
-				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_TARGET_NAME = VibeWorkPlaceiOS;
-			};
-			name = Release;
-		};
 		92EFE9282CF9A50100D1DE48 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -520,7 +187,7 @@
 				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				COPY_PHASE_STRIP = NO;
+				COPY_PHASE_STRIP = YES;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
@@ -544,10 +211,12 @@
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
-				SDKROOT = iphoneos;
+				SDKROOT = macosx26.2;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				TARGETED_DEVICE_FAMILY = "";
+				VALIDATE_PRODUCT = YES;
 			};
 			name = Debug;
 		};
@@ -584,10 +253,11 @@
 				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				COPY_PHASE_STRIP = NO;
-				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				COPY_PHASE_STRIP = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GCC_NO_COMMON_BLOCKS = YES;
@@ -601,9 +271,11 @@
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
-				SDKROOT = iphoneos;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx26.2;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_COMPILATION_MODE = wholemodule;
+				TARGETED_DEVICE_FAMILY = "";
 				VALIDATE_PRODUCT = YES;
 			};
 			name = Release;
@@ -618,7 +290,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEAD_CODE_STRIPPING = YES;
-				DEVELOPMENT_TEAM = 826BWR3X97;
+				DEVELOPMENT_TEAM = "";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = "Config/AppInfo-macOS.plist";
@@ -628,14 +300,18 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MACOSX_DEPLOYMENT_TARGET = 15.6;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.vibeworkplace;
 				PRODUCT_NAME = VibeWorkPlace;
 				SDKROOT = macosx;
 				SUPPORTED_PLATFORMS = macosx;
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
 		};
@@ -649,7 +325,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEAD_CODE_STRIPPING = YES;
-				DEVELOPMENT_TEAM = 826BWR3X97;
+				DEVELOPMENT_TEAM = "";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = "Config/AppInfo-macOS.plist";
@@ -659,46 +335,23 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MACOSX_DEPLOYMENT_TARGET = 15.6;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.vibeworkplace;
 				PRODUCT_NAME = VibeWorkPlace;
 				SDKROOT = macosx;
 				SUPPORTED_PLATFORMS = macosx;
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
 		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		06F7D81B2F32191100DBE270 /* Build configuration list for PBXNativeTarget "VibeWorkPlaceiOS" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				06F7D8152F32191100DBE270 /* Debug */,
-				06F7D8162F32191100DBE270 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
-		06F7D81C2F32191100DBE270 /* Build configuration list for PBXNativeTarget "VibeWorkPlaceiOSTests" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				06F7D8172F32191100DBE270 /* Debug */,
-				06F7D8182F32191100DBE270 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
-		06F7D81D2F32191100DBE270 /* Build configuration list for PBXNativeTarget "VibeWorkPlaceiOSUITests" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				06F7D8192F32191100DBE270 /* Debug */,
-				06F7D81A2F32191100DBE270 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
 		4601F86FA91FB6B316F5C2D8 /* Build configuration list for PBXNativeTarget "VibeWorkPlaceMac" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
