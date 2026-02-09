@@ -1,16 +1,28 @@
 import SwiftUI
 
+private enum BootstrapPhase {
+    case idle
+    case checking
+    case done
+}
+
+private struct FailureHint: Equatable {
+    let cause: String
+    let next: String
+}
+
 struct ContentView: View {
     @EnvironmentObject var appwrite: AppwriteSDK
     @State private var newProjectName = ""
     @State private var newFileName = "untitled.md"
     @State private var editorText = ""
     @State private var paymentResult = ""
+    @State private var bootstrapPhase: BootstrapPhase = .idle
 
     var body: some View {
         Group {
             if appwrite.currentUser == nil {
-                LoginView()
+                LoginView(bootstrapPhase: bootstrapPhase)
             } else {
                 WorkspaceView(
                     newProjectName: $newProjectName,
@@ -21,7 +33,11 @@ struct ContentView: View {
             }
         }
         .onAppear {
-            Task { await appwrite.bootstrap() }
+            bootstrapPhase = .checking
+            Task {
+                await appwrite.bootstrap()
+                bootstrapPhase = .done
+            }
         }
         .onChange(of: appwrite.selectedFile) { _, file in
             guard let file else { return }
@@ -33,6 +49,7 @@ struct ContentView: View {
 
 struct LoginView: View {
     @EnvironmentObject var appwrite: AppwriteSDK
+    let bootstrapPhase: BootstrapPhase
 
     enum AuthMode: String, CaseIterable, Identifiable {
         case login = "Login"
@@ -52,6 +69,32 @@ struct LoginView: View {
     @State private var newPassword: String = ""
     @State private var newPasswordAgain: String = ""
 
+    private var projectInfoLine: String {
+        let info = appwrite.getProjectInfo()
+        return "Endpoint: \(info.endpoint)  |  Project: \(info.projectId)"
+    }
+
+    private var bootstrapStatusLine: String {
+        switch bootstrapPhase {
+        case .checking:
+            return "Bootstrap: 세션 확인 중..."
+        case .done:
+            return "Bootstrap: 세션 확인 완료 — 로그인해 주세요."
+        case .idle:
+            return "Bootstrap: 준비 중..."
+        }
+    }
+
+    private var networkFailureHint: FailureHint? {
+        guard let error = appwrite.lastError, !error.isEmpty else { return nil }
+        let lowered = error.lowercased()
+        guard isNetworkError(lowered) else { return nil }
+        return FailureHint(
+            cause: "네트워크/엔드포인트에 연결할 수 없습니다.",
+            next: "Endpoint와 네트워크를 확인한 뒤 다시 시도하세요."
+        )
+    }
+
     var body: some View {
         ZStack {
             MondrianBackground()
@@ -60,6 +103,22 @@ struct LoginView: View {
                     Text("VibeWorkPlace")
                         .font(.system(size: 42, weight: .bold, design: .serif))
                         .foregroundStyle(.black)
+
+                    VStack(spacing: 6) {
+                        Text(projectInfoLine)
+                            .font(.system(size: 11, weight: .semibold, design: .monospaced))
+                            .foregroundStyle(.secondary)
+                            .lineLimit(1)
+                            .truncationMode(.middle)
+                            .frame(width: 560)
+                            .multilineTextAlignment(.center)
+
+                        Text(bootstrapStatusLine)
+                            .font(.system(size: 11, weight: .semibold, design: .monospaced))
+                            .foregroundStyle(.secondary)
+                            .frame(width: 560)
+                            .multilineTextAlignment(.center)
+                    }
 
                     MondrianModePicker(mode: $mode)
 
@@ -240,8 +299,11 @@ struct LoginView: View {
                             .foregroundStyle(.secondary)
                             .multilineTextAlignment(.center)
                     }
-                    if let error = appwrite.lastError {
-                        Text(error)
+                    if let hint = networkFailureHint {
+                        MondrianInlineHint(cause: hint.cause, next: hint.next, alignment: .center)
+                            .frame(width: 520)
+                    } else if let error = appwrite.lastError {
+                        Text(sanitizeErrorText(error))
                             .foregroundStyle(.red)
                             .multilineTextAlignment(.center)
                     }
@@ -487,6 +549,9 @@ struct WorkspaceView: View {
     @State private var baselineFileName: String = ""
     @State private var baselineContent: String = ""
     @State private var isSavingFile: Bool = false
+    @State private var saveFailureHint: FailureHint?
+    @State private var usageFailureHint: FailureHint?
+    @State private var billingFailureHint: FailureHint?
 
     enum RightTab: String, CaseIterable, Identifiable {
         case integrations = "Integrations"
@@ -531,12 +596,14 @@ struct WorkspaceView: View {
             baselineFileName = newFileName.trimmingCharacters(in: .whitespacesAndNewlines)
             baselineContent = editorText
             isSavingFile = false
+            saveFailureHint = nil
         }
         .onChange(of: appwrite.selectedFile) { _, file in
             // When a file is selected (or cleared), treat the current content as baseline.
             baselineFileName = (file?.name ?? newFileName).trimmingCharacters(in: .whitespacesAndNewlines)
             baselineContent = file?.content ?? editorText
             isSavingFile = false
+            saveFailureHint = nil
         }
         .onChange(of: rightTab) { _, newValue in
             if newValue == .logs {
@@ -827,13 +894,19 @@ struct WorkspaceView: View {
                                 return
                             }
                             isSavingFile = true
+                            saveFailureHint = nil
                             appwrite.traceDecision("Save file", detail: "nameLen=\(name.count)")
                             Task {
                                 await appwrite.createOrUpdateFile(name: name, content: editorText)
                                 isSavingFile = false
                                 if let error = appwrite.lastError, !error.isEmpty {
+                                    saveFailureHint = FailureHint(
+                                        cause: failureCause(from: error, fallback: "저장에 실패했습니다."),
+                                        next: "Save를 다시 눌러 재시도하세요."
+                                    )
                                     appwrite.traceBlocked("Save failed", detail: error)
                                 } else {
+                                    saveFailureHint = nil
                                     baselineFileName = name
                                     baselineContent = editorText
                                     appwrite.traceEvidence("Saved", detail: "name=\(name)")
@@ -849,6 +922,10 @@ struct WorkspaceView: View {
                         )
 
                         Spacer()
+                    }
+
+                    if let hint = saveFailureHint {
+                        MondrianInlineHint(cause: hint.cause, next: hint.next)
                     }
                 }
             }
@@ -874,10 +951,16 @@ struct WorkspaceView: View {
                     Button("Reload") {
                         appwrite.traceDecision("Reload billing")
                         Task {
+                            let hadStatus = appwrite.billingStatus != nil
                             await appwrite.refreshBillingStatus()
                             if let status = appwrite.billingStatus {
+                                billingFailureHint = nil
                                 appwrite.traceEvidence("Billing updated", detail: "plan=\(status.plan) status=\(status.status)")
-                            } else {
+                            } else if hadStatus {
+                                billingFailureHint = FailureHint(
+                                    cause: failureCause(from: appwrite.lastError, fallback: "결제 상태를 불러오지 못했습니다."),
+                                    next: "Reload를 다시 눌러 재시도하세요."
+                                )
                                 appwrite.traceBlocked("Billing not available")
                             }
                         }
@@ -888,6 +971,14 @@ struct WorkspaceView: View {
                         appwrite.traceDecision("Reload usage")
                         Task {
                             await appwrite.refreshUsageEvents()
+                            if let error = appwrite.lastError, !error.isEmpty {
+                                usageFailureHint = FailureHint(
+                                    cause: failureCause(from: error, fallback: "사용량을 불러오지 못했습니다."),
+                                    next: "Reload를 눌러 다시 시도하세요."
+                                )
+                            } else {
+                                usageFailureHint = nil
+                            }
                             appwrite.traceEvidence("Usage updated", detail: "count=\(appwrite.usageEvents.count)")
                         }
                     }
@@ -949,6 +1040,10 @@ struct WorkspaceView: View {
 
     private var billingTab: some View {
         VStack(alignment: .leading, spacing: 8) {
+            if let hint = billingFailureHint {
+                MondrianInlineHint(cause: hint.cause, next: hint.next)
+            }
+
             if let status = appwrite.billingStatus {
                 MondrianKeyValue(key: "Plan", value: status.plan)
                 MondrianKeyValue(key: "Status", value: status.status)
@@ -981,6 +1076,10 @@ struct WorkspaceView: View {
 
     private var usageTab: some View {
         VStack(alignment: .leading, spacing: 10) {
+            if let hint = usageFailureHint {
+                MondrianInlineHint(cause: hint.cause, next: hint.next)
+            }
+
             if appwrite.usageEvents.isEmpty {
                 MondrianEmptyState(
                     title: "No usage events yet.",
@@ -1248,6 +1347,26 @@ private struct MondrianKeyValue: View {
     }
 }
 
+private struct MondrianInlineHint: View {
+    let cause: String
+    let next: String
+    var alignment: HorizontalAlignment = .leading
+
+    var body: some View {
+        VStack(alignment: alignment, spacing: 4) {
+            Text(cause)
+                .font(.system(size: 12, weight: .semibold, design: .monospaced))
+                .foregroundStyle(Color(hex: "#E53935"))
+                .fixedSize(horizontal: false, vertical: true)
+
+            Text(next)
+                .font(.system(size: 12, weight: .regular, design: .monospaced))
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+}
+
 private struct MondrianCheckpointCard: View {
     let focus: String
     let decision: String
@@ -1435,6 +1554,85 @@ private struct PayAppRequestView: View {
         dismiss()
     }
 }
+
+// MARK: - Error Hint Helpers
+
+private func isNetworkError(_ lowered: String) -> Bool {
+    // We only have a string here (AppwriteSDK lastError), so use conservative keyword matching.
+    let needles = [
+        "not connected",
+        "offline",
+        "timed out",
+        "timeout",
+        "network",
+        "could not connect",
+        "connection",
+        "dns",
+        "host",
+        "unsupported url",
+        "bad url",
+        "cannot find host",
+        "server with the specified hostname could not be found"
+    ]
+    return needles.contains(where: { lowered.contains($0) })
+}
+
+private func sanitizeErrorText(_ raw: String) -> String {
+    let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+    guard !trimmed.isEmpty else { return "" }
+
+    // Keep it single-line to avoid layout jumps.
+    var text = trimmed
+        .replacingOccurrences(of: "\r", with: " ")
+        .replacingOccurrences(of: "\n", with: " ")
+        .replacingOccurrences(of: "\t", with: " ")
+
+    // Defensive redaction (no secrets/OTP/tokens should be displayed).
+    let keys = ["secret", "token", "otp", "password", "session", "cookie"]
+    for key in keys {
+        text = redactQueryValue(for: key, in: text)
+    }
+
+    if text.count <= 200 { return text }
+    return String(text.prefix(197)) + "..."
+}
+
+private func failureCause(from raw: String?, fallback: String) -> String {
+    let cleaned = sanitizeErrorText(raw ?? "")
+    let lowered = cleaned.lowercased()
+    guard !lowered.isEmpty else { return fallback }
+
+    if isNetworkError(lowered) {
+        return "네트워크/엔드포인트 오류로 요청이 실패했습니다."
+    }
+    if lowered.contains("unauthorized") || lowered.contains("401") {
+        return "세션이 만료되었거나 권한이 없습니다."
+    }
+    if lowered.contains("forbidden") || lowered.contains("403") {
+        return "권한이 없습니다."
+    }
+    if lowered.contains("not found") || lowered.contains("404") {
+        return "리소스를 찾을 수 없습니다."
+    }
+
+    // Default to caller-defined context message.
+    return fallback
+}
+
+private func redactQueryValue(for key: String, in text: String) -> String {
+    var result = text
+    let needle = "\(key)="
+    while let startRange = result.range(of: needle) {
+        let valueStart = startRange.upperBound
+        let remainder = result[valueStart...]
+        let valueEnd = remainder.firstIndex(where: { ch in
+            ch == "&" || ch == " " || ch == "\n" || ch == "\r" || ch == "\t" || ch == "#"
+        }) ?? result.endIndex
+        result.replaceSubrange(valueStart..<valueEnd, with: "<redacted>")
+    }
+    return result
+}
+
 
 #Preview {
     ContentView().environmentObject(AppwriteSDK())
