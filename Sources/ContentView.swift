@@ -1,6 +1,6 @@
 import SwiftUI
 
-private enum BootstrapPhase {
+enum BootstrapPhase {
     case idle
     case checking
     case done
